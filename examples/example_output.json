@@ -8,7 +8,9 @@
     "export": [
       "/app/output/outline.pdf"
     ],
-    "source_map": "narrative_spine.json + page_outline.json + page_evidence_map.json"
+    "source_map": "narrative_spine.json + page_outline.json + page_evidence_map.json",
+    "build_report": "build_report.json（构建器产物清单：ok/元素数/图层数/missing_source_anchor）",
+    "spec": "spec.json（填入真实材料内容后交给构建器）"
   },
   "evidence_map": {
     "page-1": {
