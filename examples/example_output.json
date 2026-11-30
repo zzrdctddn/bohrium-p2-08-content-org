@@ -1,44 +1,55 @@
 {
   "case_id": "DEMO-NOT-A-REAL-CASE",
-  "status": "partial",
-  "note": "示意输出，非真实案例结果；所有实体/数值/路径均为占位示意，不代表任何真实材料。",
+  "status": "success",
+  "note": "填写粒度示范（非真实案例）：展示每个字段应填到什么程度。真实执行须用 case.json 材料替换所有示例值；本文件不作为答案提交。",
   "method": "ACO",
   "artifacts": {
-    "editable_source": "<示意：可编辑源文件路径>",
+    "editable_source": "/app/output/outline.pptx",
     "export": [
-      "<示意：导出件路径>"
+      "/app/output/outline.pdf"
     ],
-    "source_map": "<示意：元素/页→来源映射>"
+    "source_map": "narrative_spine.json + page_outline.json + page_evidence_map.json"
   },
   "evidence_map": {
-    "示意条目": {
-      "claim": "<示意主张>",
-      "source": "<示意来源定位>"
+    "page-1": {
+      "claim": "汇报主题与作者",
+      "source_anchor": "材料封面"
+    },
+    "page-3": {
+      "claim": "方法相较基线减少 30% 耗时（示例）",
+      "figure": "图2",
+      "source_anchor": "材料第3页图2；30% 见表1"
+    },
+    "page-6": {
+      "claim": "结论：方法可推广（示例）",
+      "source_anchor": "材料结论节第1段"
     }
   },
   "export_checks": {
-    "format": "<示意>",
-    "resolution": "<示意>",
-    "font": "<示意>",
-    "color": "<示意>",
-    "linewidth": "<示意>"
+    "format": "PPTX/PDF（实际导出）",
+    "resolution": "PDF 矢量（实测）",
+    "font": "字体名+嵌入（探测）",
+    "color": "RGB（实测）",
+    "linewidth": "N/A",
+    "render_checks": {
+      "pages_pptx": 8,
+      "pages_pdf": 8,
+      "font_missing": "none",
+      "figures_lost": "none"
+    }
   },
   "usage_gain_evidence": {
-    "baseline": "<示意：不用本方法会怎么做>",
-    "quality_delta": "<示意：实际多做了什么>",
-    "verification": "<示意：依据产物>"
+    "baseline": "基础 Agent 切块搬页、主线丢失、备注重复正文",
+    "quality_delta": "主线骨架→每页主张→页级证据映射→讲解备注分离",
+    "verification": "page_evidence_map.json 逐页可回链；outline.pptx 每页可编辑"
   },
-  "uncertainties": [
-    "<示意：无法取得项及原因>"
-  ],
-  "human_review_items": [
-    "<示意：需人工确认项>"
-  ],
+  "uncertainties": [],
+  "human_review_items": [],
   "change_log": [
     {
-      "step": 0,
-      "action": "<示意动作>",
-      "reason": "<示意原因>"
+      "step": 1,
+      "action": "抽取主线并分配到页、逐页锚定证据",
+      "reason": "保证主线与可讲性"
     }
   ]
 }
