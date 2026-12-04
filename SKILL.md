@@ -17,6 +17,13 @@ license: MIT
 3. 交付可编辑 PPTX + 真实 PDF/PNG 预览；图号、单位、条件与源材料一致；不确定处写 `uncertain` 并列入 `human_review_items`；导出与字体检查只写实测结果。
 4. 技术文件检查不替代科学判断：本节优先于页数或模板变量数量堆砌。
 
+### v21 交付闸（§0 之后、交付前执行）
+
+1. `result.json` 取 `output_contract` 与本节字段并集，新增 `workorder_checks`：键为本工作单每条硬检查，值为 `{"passed": true|false, "evidence": "<产物文件/图层/页码/表行>"}`；任一 false 同时写入 `uncertainties`，禁止空对象或全 true 无证据。
+2. 主产物与 `evidence_map` 一一对应：每个关键图元/面板/页在映射表中恰好一条。页数 = `slide_contract` 指定页数；每页一个主张 + 一条证据定位 + 一条讲解顺序；`preserved_elements` 逐项核对。 PPTX 类另写 `preserved_elements`（起始 deck 的母版/版式/占位符/页脚逐项列出；无起始 deck 写 `not_provided`）。
+3. 先落盘 `result.json` + 主产物，再补检查；预算不足保留诚实 `partial`，不得因补检查把已有文件覆盖成空文件。
+4. 导出件只写实测参数；未实测项标 `not_measured`，不得照抄示例值。
+
 ## 1. 用途与适用边界
 
 **解决什么**：把科研材料组织成主线清晰、页序可讲、每页带证据映射的汇报内容骨架（可落到页面），而不只是堆页。针对以下高频失败形态，用「抽账本 → 产出 → 核验」三段链路消除：段落切块搬页；主线丢失；图表编号错位；关键数字/单位改写；备注重复页面；无证据主张写成事实。。
